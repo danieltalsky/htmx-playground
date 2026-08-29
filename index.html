@@ -1,0 +1,51 @@
+<html>
+<head>
+  <!-- HTMX 2.0.10 -->
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.10/dist/htmx.min.js" integrity="sha384-H5SrcfygHmAuTDZphMHqBJLc3FhssKjG7w/CeCpFReSfwBWDTKpkzPP8c+cLsK+V" crossorigin="anonymous"></script>
+  <!-- HTMX Idiomorph 0.7.4 -->
+  <script src="https://unpkg.com/idiomorph@0.7.4/dist/idiomorph-ext.min.js" integrity="sha384-SsScJKzATF/w6suEEdLbgYGsYFLzeKfOA6PY+/C5ZPxOSuA+ARquqtz/BZz9JWU8" crossorigin="anonymous"></script>
+
+  <!-- Water.css classless stylesheet -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css">
+
+  <!-- Inline SVG Styles -->
+  <style>
+      svg { width: min(88vw, 520px); height: auto; overflow: visible; cursor: pointer; outline: none; }
+      svg:focus-visible { filter: drop-shadow(0 0 12px #fff89d); }
+      .button-shadow { fill: #531016; }
+      .rim { fill: #f0322d; stroke: #6c0810; stroke-width: 11; }
+      .face { fill: #d9141d; stroke: #ff7971; stroke-width: 4; }
+      .highlight { fill: #fff4e3; opacity: .9; }
+      .label { fill: #fff3cc; font: 900 45px/1 Impact, Haettenschweiler, sans-serif; letter-spacing: 3px; paint-order: stroke; stroke: #7a080d; stroke-width: 5px; stroke-linejoin: round; }
+      .instruction { fill: #ffe07d; font: 700 18px/1 system-ui, sans-serif; }
+      .blast { transform-box: fill-box; transform-origin: center; animation: kaboom .62s cubic-bezier(.16, .82, .31, 1.32) both; }
+      .blast-ray { fill: #ffb20d; stroke: #7c1805; stroke-width: 7; stroke-linejoin: round; }
+      .blast-core { fill: #f03512; stroke: #ffed64; stroke-width: 8; }
+      .blast-text { fill: #fff7b2; font: 900 62px/1 Impact, Haettenschweiler, sans-serif; letter-spacing: 2px; paint-order: stroke; stroke: #8a1608; stroke-width: 7px; stroke-linejoin: round; }
+      .blast-subtext { fill: #fff6be; font: 700 17px/1 system-ui, sans-serif; }
+      @keyframes kaboom { from { opacity: 0; transform: scale(.15) rotate(-16deg); } 75% { opacity: 1; transform: scale(1.12) rotate(4deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+  </style>
+</head>
+<body>
+  <h1>HTMX Playground</h1>
+
+  <!-- The static response is another SVG with the same id. Idiomorph reuses
+     matching nodes where it can, instead of replacing the target wholesale. -->
+  <svg id="stage" viewBox="0 0 600 420" role="button" tabindex="0"
+       aria-label="Press the red button"
+       hx-get="fragments/explosion.svg"
+       hx-trigger="click, keyup[key=='Enter']"
+       hx-target="#stage"
+       hx-swap="morph:outerHTML">
+    <g aria-hidden="true">
+      <ellipse class="button-shadow" cx="300" cy="314" rx="190" ry="53" />
+      <ellipse class="rim" cx="300" cy="260" rx="204" ry="116" />
+      <ellipse class="face" cx="300" cy="246" rx="175" ry="91" />
+      <ellipse class="highlight" cx="250" cy="207" rx="78" ry="22" transform="rotate(-12 250 207)" />
+      <ellipse fill="#fff" opacity=".55" cx="183" cy="238" rx="17" ry="11" />
+      <text class="label" x="300" y="266" text-anchor="middle">PRESS!</text>
+      <text class="instruction" x="300" y="398" text-anchor="middle">Nothing bad could possibly happen</text>
+    </g>
+  </svg>
+</body>  
+</html>
