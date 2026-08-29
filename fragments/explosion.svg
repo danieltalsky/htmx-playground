@@ -1,0 +1,10 @@
+<!-- Served as a static fragment. HTMX morphs #stage into this SVG. -->
+<svg id="stage" viewBox="0 0 600 420" role="img" aria-label="Cartoon explosion">
+  <g class="blast" aria-hidden="true">
+    <path class="blast-ray" d="M300 45 L330 142 L412 75 L391 169 L515 145 L419 209 L545 257 L417 262 L471 360 L382 288 L342 394 L311 294 L237 387 L258 288 L137 348 L213 265 L67 250 L198 212 L96 137 L225 168 L206 64 L281 144 Z" />
+    <path class="blast-core" d="M300 129 C332 168 381 175 391 219 C405 277 350 314 300 297 C245 316 195 273 210 220 C224 174 265 172 300 129 Z" />
+    <path fill="#ff6f00" d="M299 166 C319 204 356 211 348 244 C340 275 312 279 300 269 C280 283 252 267 253 239 C254 210 282 204 299 166 Z" />
+    <text class="blast-text" x="300" y="244" text-anchor="middle">KABOOM!</text>
+    <text class="blast-subtext" x="300" y="336" text-anchor="middle">Static SVG response + hx-swap=&quot;morph:outerHTML&quot;</text>
+  </g>
+</svg>
